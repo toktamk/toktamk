@@ -1,172 +1,97 @@
 # Toktam Khatibi
 
-Clinical AI Systems Researcher working on medical imaging, clinical RAG, multimodal healthcare AI, and evaluation-aware machine learning systems under real-world deployment constraints.
+**Health data scientist and clinical AI researcher.** I build and evaluate machine learning for health data — national registries, clinical records, medical images and clinical text — with a focus on whether a model is safe, fair and useful where it will be used, not only accurate on a benchmark.
 
-When I was working on healthcare AI pipelines and clinical retrieval systems, I gradually realised that benchmark performance alone was not enough for deployable clinical AI systems. In healthcare settings, issues such as retrieval reliability, evidence alignment, uncertainty handling, reproducibility, and safe failure behaviour become very important during real operational usage.
+Working on clinical prediction and clinical retrieval systems taught me that benchmark scores are not enough. In practice, what decides whether a model can be trusted is how it behaves at each site and for each patient group, how well its risks are calibrated, whether its answers are backed by evidence, how it fails when it is unsure, and whether someone else can reproduce the result. Most of my recent work is about those questions.
 
-Therefore, my recent work focuses more on evaluation-driven clinical AI systems, offline and low-resource deployment settings, multimodal healthcare machine learning, and evidence-aware AI workflows instead of generation quality alone.
+## What I work on
 
-My repositories mainly explore:
+**Health data science and privacy**
+- Federated learning across sites that share model updates, never patient records
+- Differential privacy, membership-inference testing and synthetic health data
+- Fairness and calibration audits at site and subgroup level
 
-- clinical Retrieval-Augmented Generation (RAG)
-- multimodal healthcare AI
-- medical imaging and representation learning
-- evaluation-aware AI systems
-- local/offline AI deployment
-- uncertainty-aware and reproducible machine learning workflows
+**Clinical AI and language models**
+- Clinical retrieval-augmented generation (RAG) with citation grounding and abstention
+- Evaluation-aware and uncertainty-aware AI systems
+- Local and offline deployment, and parameter-efficient fine-tuning of language models
 
-## Ecosystem Context
+**Medical imaging**
+- Multimodal healthcare AI and representation learning
+- Image registration and anatomical shape modelling (current research)
 
-This repository is part of a broader Clinical AI Systems Ecosystem exploring:
-- evidence-grounded healthcare AI,
-- multimodal patient modelling,
-- evaluation-aware machine learning,
-- reproducible experimentation,
-- and deployment-oriented clinical AI workflows.
+**Engineering practice**
+- Reproducible workflows: fixed seeds, manifests, tests, containers and documented results
 
-Other repositories in the ecosystem investigate:
-- clinical Retrieval-Augmented Generation (RAG),
-- multimodal survival modelling,
-- medical imaging representation learning,
-- and evidence-aware AI orchestration.
-  
-## Current Focus
+## Selected projects
 
-My recent work mainly focuses on:
-- Clinical Retrieval-Augmented Generation (RAG)
-- Evaluation-aware healthcare AI systems
-- Multimodal survival modelling
-- Medical imaging representation learning
-- Offline and low-resource clinical AI deployment
+### [Federated learning across a national birth registry](https://github.com/toktamk/federated-registry-lhs)
 
-## Clinical AI Systems Ecosystem
+Can hospitals and regions learn a shared model without pooling patient records, and does every site benefit? This study treats 55 regional sites of a de-identified national birth registry (1,428,525 births) as a simulated federation for preterm-birth prediction, and evaluates it site by site.
 
-The repositories in this profile are designed around a broader clinical AI systems perspective rather than isolated model development. The ecosystem focuses on how retrieval, multimodal learning, evaluation, uncertainty handling, and deployment constraints interact within real-world healthcare AI workflows.
+- Federated averaging matched a centrally trained model (AUPRC 0.264 vs 0.266)
+- Every small site gained compared with training alone; worst-site AUPRC rose from 0.090 to 0.144
+- Federation plus local fine-tuning gave the best result (AUPRC 0.287)
+- Also tested: differential privacy (ε = 1–8), membership-inference attacks and onboarding of new sites
+- No patient-level data in the repository; aggregate results only
 
-The overall architecture reflects several recurring priorities across my projects:
-- evaluation-aware AI system design,
-- evidence-grounded clinical workflows,
-- offline and low-resource deployment,
-- reproducible experimentation,
-- and safe failure behaviour under uncertainty.
+`Python` `PyTorch` `Federated learning` `Opacus` `XGBoost`
 
-![Clinical AI Systems Ecosystem](images/ClinicalAISystemsEcoSystem.png)
+### [Offline clinical RAG with evaluation](https://github.com/toktamk/clinical-qa-rag-llm-evaluation-offline-first)
 
-### Architectural Perspective
+A clinical question-answering system for privacy-sensitive, offline settings. The problem it addresses is not only hallucination but answers that sound convincing while the retrieved evidence is weak. The system retrieves, cites its evidence, and abstains when the evidence does not support an answer.
 
-The ecosystem separates retrieval, reasoning, verification, evaluation, and deployment concerns into modular components that can be independently analysed and improved.
+- Hybrid retrieval: Recall@5 0.691, nDCG@10 0.603
+- Citation precision 0.960 and abstention accuracy 0.950
 
-Instead of focusing only on benchmark optimisation, the repositories explore:
-- retrieval reliability,
-- calibration-aware modelling,
-- uncertainty-aware workflows,
-- citation-grounded generation,
-- multimodal evidence integration,
-- and operational robustness for healthcare AI systems.
+`Python` `RAG` `FAISS` `SentenceTransformers` `FastAPI` `Docker`
 
-This design philosophy is particularly motivated by deployment-oriented healthcare environments where transparency, reproducibility, and failure-awareness are often as important as predictive performance itself.
+### [Evidence-aware clinical AI agents](https://github.com/toktamk/eval-driven-offline-multi-agent-rag)
 
-## Selected Projects
+A local, offline multi-agent design that separates retrieval, evidence verification, uncertainty-aware routing, evaluation and reporting into auditable steps. The aim is transparent, checkable AI support, not autonomous diagnosis.
 
-### [Offline Clinical RAG for Healthcare](https://github.com/toktamk/clinical-qa-rag-llm-evaluation-offline-first)
+`Python` `Multi-agent systems` `RAG`
 
-Evaluation-oriented clinical Retrieval-Augmented Generation framework designed for privacy-sensitive and offline healthcare environments.
+### [Multimodal survival modelling](https://github.com/toktamk/BreastCancerStudy)
 
-When I was working on clinical RAG systems, one important issue was not only hallucination itself, but also generated responses that looked convincing despite having weak supporting evidence from retrieved texts. Therefore, this project focuses more on retrieval validation, citation verification, abstention-aware generation, and reproducible evaluation workflows.
+Five-year breast cancer risk from clinical and omics data (METABRIC), with calibration, robustness and subgroup fairness checks, because high discrimination alone does not show that risk estimates are reliable for every group. Implementation of [arXiv:2602.21648](https://arxiv.org/abs/2602.21648).
 
-**Key Areas**
-- Hybrid retrieval pipelines
-- Citation-grounded generation
-- Retrieval validation
-- Hallucination mitigation via abstention-aware response system
-- Offline/local deployment workflows
-- Evaluation-first clinical QA framework
-- Reproducible experimentation
+- AUROC 0.967 (95% CI 0.949–0.981), Brier score 0.064
+- Subgroup audit by age, oestrogen-receptor status, molecular subtype and menopausal state
 
-**Technical Stack**
-`Python` `LLMs` `RAG` `FAISS` `SentenceTransformers` `FastAPI` `Docker`
+`PyTorch` `Survival analysis` `XGBoost` `SHAP` `scikit-learn`
 
-### [Evidence-Aware Clinical AI Agents](https://github.com/toktamk/eval-driven-offline-multi-agent-rag)
+### [Brain MRI representation learning](https://github.com/toktamk/BrainMRIAnalysis)
 
-Local/offline multi-agent clinical AI orchestration system for coordinating retrieval, evidence verification, uncertainty handling, and evaluation-aware reporting workflows.
+Patient-level brain tumour type and grade classification, comparing contrastive self-supervised learning, attention-based multiple-instance learning, graph neural networks and ensembles.
 
- The system explores how specialised agents can coordinate retrieval validation, evidence verification, uncertainty-aware routing, and reporting workflows within clinically grounded AI pipelines. The objective is not autonomous diagnosis. Instead, the focus is on separating retrieval, reasoning, verification, evaluation, and reporting into transparent and auditable components.
+`PyTorch` `MONAI` `CNNs` `Transformers` `GNNs`
 
-Main areas:
+### [Parameter-efficient fine-tuning for clinical QA](https://github.com/toktamk/clinical-kaggle-peft)
 
-* multi-agent orchestration
-* evidence verification workflows
-* clinical retrieval coordination
-* uncertainty-aware task routing
-* evaluation-aware generation
-* safe failure mechanisms
-* local/offline deployment
+LoRA adaptation of a small instruction-tuned language model (Qwen2.5-0.5B-Instruct) on PubMedQA, compared with a zero-shot baseline, with seed control and checksums.
 
-### [Multimodal Survival Modelling](https://github.com/toktamk/BreastCancerStudy)
+`Transformers` `PEFT` `LoRA`
 
-End-to-end multimodal framework for survival prediction integrating clinical and omics data for robust risk stratification and calibration-aware evaluation.
+## Beyond healthcare
 
-One important issue in survival modelling is that high discrimination performance alone may not reflect reliable risk estimation under different cohorts and operational conditions. Therefore, this project also focuses on calibration, robustness analysis, fairness evaluation, and reproducible patient-level experimentation.
+The same evaluation habits — calibration, significance testing, explainability, honest baselines and reproducibility — carry over to other domains:
 
-**Key Areas**
-- Multimodal learning
-- Survival prediction pipelines
-- Calibration-aware evaluation
-- Fairness and robustness analysis
-- Explainable risk prediction
-- Patient-level reproducible workflows
-  
-**Selected Results**
-- AUROC: **0.967**
-- Brier Score: **0.064**
+- [**TerraSight**](https://github.com/toktamk/Terrasight-Eurosat-RGB-vs-Multispectral) — RGB vs multispectral land-cover classification on Sentinel-2 (EuroSAT): band ablation, Grad-CAM, calibration and McNemar tests. Best RGB 97.46% accuracy; best multispectral 95.67%.
+- [**Real-world ML system**](https://github.com/toktamk/Real-World-ML-System-End-to-End) — end-to-end prediction of trip demand, duration and price with data validation, leakage-proof temporal splits and a Dockerised FastAPI service. Demand R² 0.925; price R² 0.869.
+- [**Evidential reasoning for life-insurance underwriting**](https://github.com/toktamk/PrudentialLifeInsuranceAssessment) — an interpretable evidential reasoning (ER) rule on the Prudential Life Insurance Assessment data, where each risk factor carries a learned weight and reliability, so an underwriter can see what drove each decision. Tests confirm that it reduces to Dempster's rule and to Bayes' rule in the cases where it should. In the reported run, ER reached QWK 0.583 against 0.605 for XGBoost and 0.564 for logistic regression, with every learned weight open to inspection. Also covers robustness to missing data and a referral trade-off for cases sent to a human underwriter.
+- [**Spatial water-consumption modelling and anomaly screening**](https://github.com/toktamk/water_consumption_analysis) — a data-readiness case study on neighbourhood-level (LSOA) domestic water use. A leakage-controlled gradient-boosting model did not beat a simple mean baseline (R² −0.12), and the repository reports that negative result instead of tuning it away. Three unsupervised methods (IQR, Local Outlier Factor, Isolation Forest) with consensus voting produced a shortlist of unusual records for investigation, and nothing is claimed beyond what unlabelled, single-period data can support.
+- [**Research dashboard**](https://github.com/toktamk/research-dashboard) — interactive dashboard of my projects and publications, live at [toktamkhatibi-publicationsdashboard.streamlit.app](https://toktamkhatibi-publicationsdashboard.streamlit.app/)
 
-**Technical Stack**
-`PyTorch` `Survival Analysis` `XGBoost` `SHAP` `Scikit-learn`
+## How I work
 
-### [Brain MRI Analysis & Representation Learning](https://github.com/toktamk/BrainMRIAnalysis)
-
-Research-oriented framework for patient-level brain MRI modelling using self-supervised learning and graph-based representation learning approaches.
-
-This repository explores representation learning workflows for medical imaging analysis while focusing on reproducibility, modular experimentation, and patient-level evaluation instead of architecture complexity alone.
-
-**Key Areas**
-- Self-supervised representation learning
-- Graph neural networks
-- Medical image analysis
-- Patient-level modelling
-- Neuroimaging analytics
-- Reproducible Imaging workflows
-  
-**Technical Stack**
-`PyTorch` `MONAI` `Medical Imaging` `CNNs` `Transformers` `GNNs`
-
-## Technical Areas
-
-Clinical AI • Medical Imaging • Clinical RAG • Multimodal Learning • Survival Analysis • Evaluation Pipelines • Retrieval Systems • Healthcare NLP • Representation Learning • Reproducible Machine Learning
-
-## Research Perspective
-
-I am particularly interested in healthcare AI systems that remain reliable under operational constraints and low-resource deployment settings.
-
-When working with local/offline clinical AI systems, I gradually realised that issues such as reproducibility, deterministic behaviour, retrieval validation, latency, uncertainty handling, and maintainability become more important during real deployment compared to benchmark-oriented experimentation alone.
-
-This changed the way I think about AI system development and evaluation in healthcare environments.
-
-## Engineering Perspective
-
-Across repositories, I generally prioritise:
-- modular experimentation,
-- deterministic workflows,
-- reproducible evaluation,
-- deployment-oriented benchmarking,
-- and transparent system behaviour under operational constraints.
-
-This perspective became increasingly important while working on offline and healthcare-oriented AI systems where reliability and traceability often matter as much as predictive performance itself.
+- Evaluate per site and per subgroup, not only on the pooled average
+- Report calibration and uncertainty alongside accuracy
+- Prefer systems that abstain or flag uncertainty over systems that guess
+- Compare against simple baselines, and report negative results rather than tuning them away
+- Keep pipelines deterministic and reproducible: fixed seeds, manifests, tests and containers
+- Publish code and aggregate results, never patient-level data
 
 ## Links
 
-[**Google Scholar**](scholar.google.com/citations?user=qmy_4oEAAAAJ)
-
-[**LinkedIn**](https://linkedin.com/in/toktamkhatibi77271683)
-
-[**GitHub**](https://github.com/toktamk)
+[Google Scholar](https://scholar.google.com/citations?user=qmy_4oEAAAAJ) · [LinkedIn](https://www.linkedin.com/in/toktamkhatibi77271683/) · [ORCID](https://orcid.org/0000-0001-5824-9798) · [Research dashboard](https://toktamkhatibi-publicationsdashboard.streamlit.app/)
